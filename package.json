@@ -1,0 +1,11 @@
+{
+  "name": "lights-out",
+  "private": true,
+  "description": "Copy a Lights Out board, from 3 × 3 to 9 × 9, and see which lights to press to turn them all off.",
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "playset": "^1.1.0"
+  }
+}

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lights Out Solver</title>
+    <meta name="description" content="Copy a Lights Out board, from 3 × 3 to 9 × 9, and see which lights to press to turn them all off." />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/playset@1/playset.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <script>try { document.documentElement.dataset.psTheme = localStorage.getItem("ps-theme") || "auto"; } catch (e) { document.documentElement.dataset.psTheme = "auto"; }</script>
+    <meta name="theme-color" content="#28343f" />
+  </head>
+  <body>
+    <main class="ps-app">
+      <header class="ps-header">
+        <h1>Lights Out Solver</h1>
+        <div class="ps-header__tools">
+          <ps-help>
+            <h2>How to play Lights Out</h2>
+            <p>Lights Out is a classic handheld puzzle game. Some lights on a grid are on, and your job is to switch them all off.</p>
+            <h3>The board</h3>
+            <p>The classic game is a 5 × 5 grid of lights, but other sizes are played too, from 3 × 3 up to 9 × 9. Each light is either on or off.</p>
+            <h3>How a turn works</h3>
+            <ul>
+              <li>Press any light. It flips, on to off or off to on.</li>
+              <li>The lights right above, below, left and right of it flip too. Diagonal neighbors don't change.</li>
+              <li>On the edge or in a corner, there are fewer neighbors to flip.</li>
+            </ul>
+            <h3>The goal</h3>
+            <p>Turn every light off, ideally in as few presses as you can. Not every pattern can be cleared on every board size, but any board made by pressing lights on an all-dark board can.</p>
+            <h3>Tips</h3>
+            <ul>
+              <li>The order of presses doesn't matter, and pressing a light twice is the same as not pressing it. So an answer is just a set of lights to press once each.</li>
+              <li>Try "chasing the lights": go row by row from the top, and for each light still on, press the light just below it. That clears every row but the last one.</li>
+              <li>If the bottom row is still lit, try a few presses in the top row and chase again. When the board can be cleared, some set of top-row presses will do it.</li>
+            </ul>
+          </ps-help>
+          <ps-theme-toggle></ps-theme-toggle>
+        </div>
+      </header>
+      <div class="ps-container ps-panes">
+        <div class="ps-pane">
+          <p class="ps-lead">Set up the lights, and see which to press.</p>
+          <div class="board" id="board" aria-label="Lights Out board"></div>
+          <div class="ps-status-bar" id="bar"></div>
+          <p class="ps-hint note" id="note" hidden></p>
+          <p class="ps-sr-only" id="said" aria-live="polite"></p>
+        </div>
+        <div class="ps-pane ps-pane--middle">
+          <div class="ps-segmented ps-segmented--block modes" id="modes" role="radiogroup" aria-label="What a tap does">
+            <button type="button" role="radio" data-mode="setup">Set up</button>
+            <button type="button" role="radio" data-mode="play">Play</button>
+          </div>
+          <p class="ps-hint panel-hint" id="mode-hint"></p>
+          <div class="ps-options">
+            <label>Show the presses <span class="ps-switch"><input type="checkbox" id="show" /></span></label>
+          </div>
+          <p class="ps-hint legend">Or start from a <button type="button" class="ps-btn--link" id="random">random puzzle</button>.</p>
+          <div class="ps-segmented ps-segmented--block sizes" id="sizes" role="radiogroup" aria-label="Board size">
+            <button type="button" role="radio" data-size="3">3</button>
+            <button type="button" role="radio" data-size="4">4</button>
+            <button type="button" role="radio" data-size="5">5</button>
+            <button type="button" role="radio" data-size="6">6</button>
+            <button type="button" role="radio" data-size="7">7</button>
+            <button type="button" role="radio" data-size="8">8</button>
+            <button type="button" role="radio" data-size="9">9</button>
+          </div>
+          <div class="tools">
+            <button type="button" id="undo">Undo</button>
+            <button type="button" id="clear">All off</button>
+          </div>
+        </div>
+      </div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/playset@1/playset.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/playset@1/plugins/utils/playset-utils.js"></script>
+    <script src="solver.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

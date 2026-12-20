@@ -1,0 +1,97 @@
+/* Lights Out Solver: only what's particular to this app.
+   The frame and colors come from Playset (playset.css). */
+
+.board {
+  --n: 5;
+  aspect-ratio: 1;
+  background: var(--ps-header-bg);
+  border-radius: var(--ps-radius);
+  display: grid;
+  gap: 6px;
+  grid-template-columns: repeat(var(--n), 1fr);
+  grid-template-rows: repeat(var(--n), 1fr);
+  margin: 0 auto;
+  padding: 8px;
+  width: 100%;
+}
+
+/* A light: dim when off, glowing yellow when on. */
+.light {
+  background: var(--ps-piece-dark);
+  border-radius: 18%;
+  min-height: 0;
+  min-width: 0;
+  position: relative;
+  transition: background-color 0.12s, box-shadow 0.12s;
+}
+
+.light.is-on {
+  background: var(--ps-piece-yellow);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--ps-piece-yellow) 55%, transparent);
+}
+
+/* A light to press: an accent ring with a dot in the middle. */
+.light.is-press {
+  box-shadow: inset 0 0 0 3px var(--ps-accent-soft), 0 0 0 2px var(--ps-accent);
+}
+
+.light.is-on.is-press {
+  box-shadow: inset 0 0 0 3px var(--ps-accent-soft), 0 0 0 2px var(--ps-accent), 0 0 12px color-mix(in srgb, var(--ps-piece-yellow) 55%, transparent);
+}
+
+.light.is-press::after {
+  background: var(--ps-accent);
+  border: 2px solid var(--ps-accent-soft);
+  border-radius: 50%;
+  content: "";
+  height: 28%;
+  left: 36%;
+  position: absolute;
+  top: 36%;
+  width: 28%;
+}
+
+.light:focus-visible {
+  outline: 3px solid var(--ps-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .light { transition: none; }
+}
+
+.ps-status-bar {
+  margin-top: var(--ps-space-3);
+}
+
+.note {
+  margin: var(--ps-space-2) 0 0;
+  text-align: center;
+}
+
+/* The second pane. */
+.modes {
+  margin: var(--ps-space-4) 0 var(--ps-space-2);
+}
+
+.panel-hint {
+  margin: 0 0 var(--ps-space-3);
+  min-height: 2.6em;
+  text-align: center;
+}
+
+.legend {
+  margin: var(--ps-space-3) 0;
+  text-align: center;
+}
+
+.tools {
+  display: flex;
+  gap: var(--ps-space-2);
+  justify-content: center;
+  margin: var(--ps-space-4) 0 var(--ps-space-2);
+}
+
+@media (min-width: 960px) {
+  .ps-pane > .modes { margin-top: 0; }
+}
