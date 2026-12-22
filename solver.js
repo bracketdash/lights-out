@@ -38,9 +38,10 @@
   }
 
   /**
-   * Work out the equations. Returns { fixed, free, rows }: one way to press
-   * (with every free press off), the free presses, and for each free press the
-   * other presses that change along with it.
+   * Work out the equations. Returns { fixed, free, along }: one way to press
+   * (with every free press off), the free presses, and for each free press
+   * itself and the other presses that change along with it. Null if the board
+   * can't be cleared.
    */
   function reduce(n, lights) {
     const N = n * n, r = reach(n);
