@@ -3,12 +3,12 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Lights Out Solver</title>
-    <meta name="description" content="Copy a Lights Out board, from 3 × 3 to 9 × 9, and see which lights to press to turn them all off." />
+    <title>Lights Out</title>
+    <meta name="description" content="Play Lights Out on a board from 3 × 3 to 9 × 9, or copy in one of yours, and see which lights to press to turn them all off." />
     <link rel="icon" href="https://bracketdash.github.io/hatchlings/images/egg.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/playset@1/playset.css" />
     <link rel="stylesheet" href="https://bracketdash.github.io/hatchlings/plugs.css" />
-    <link rel="stylesheet" href="styles.css?v=531ce6e5" />
+    <link rel="stylesheet" href="styles.css?v=e5b1b6b5" />
     <script>try { document.documentElement.dataset.psTheme = localStorage.getItem("ps-theme") || "auto"; } catch (e) { document.documentElement.dataset.psTheme = "auto"; }</script>
     <meta name="theme-color" content="#28343f" />
   </head>
@@ -18,7 +18,7 @@
         <a class="ps-home egg" href="https://bracketdash.github.io/hatchlings/" aria-label="All Hatchlings" title="All Hatchlings">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1.8c4.4 0 7.8 6.3 7.8 11.6a7.8 7.8 0 0 1-15.6 0C4.2 8.1 7.6 1.8 12 1.8z" /><path d="M4.4 11.8l3.4 2.7 2.7-3.3 3 3.3 2.7-3.3 3.4 2.6" /></svg>
         </a>
-        <h1>Lights Out Solver</h1>
+        <h1>Lights Out</h1>
         <div class="ps-header__tools">
           <ps-help>
             <h2>How to play Lights Out</h2>
@@ -45,7 +45,7 @@
       </header>
       <div class="ps-container ps-panes">
         <div class="ps-pane">
-          <p class="ps-lead">Set up the lights, and see which to press.</p>
+          <p class="ps-lead">Turn every light off, or copy in a puzzle to see which to press.</p>
           <div class="board" id="board" role="group" aria-label="Lights Out board"></div>
           <div class="ps-status-bar" id="bar"></div>
           <p class="ps-hint note" id="note" hidden></p>
@@ -53,8 +53,8 @@
         </div>
         <div class="ps-pane ps-pane--middle">
           <div class="ps-segmented ps-segmented--block modes" id="modes" role="radiogroup" aria-label="What a tap does">
-            <button type="button" role="radio" data-mode="setup">Set up</button>
             <button type="button" role="radio" data-mode="play">Play</button>
+            <button type="button" role="radio" data-mode="setup">Set up</button>
           </div>
           <p class="ps-hint panel-hint" id="mode-hint"></p>
           <div class="ps-options">
@@ -82,7 +82,7 @@
           <div class="plugs">
             <a class="plug" href="https://bracketdash.github.io/playset/">
               <img src="https://bracketdash.github.io/hatchlings/images/playset.svg" alt="" width="56" height="56" loading="lazy" />
-              <span><b>Playset</b> The UI kit this solver wears: phone-first controls, light and dark, and a help window, from one stylesheet.</span>
+              <span><b>Playset</b> The UI kit this game wears: phone-first controls, light and dark, and a help window, from one stylesheet.</span>
             </a>
           </div>
         </section>
@@ -94,6 +94,6 @@
     <script src="https://cdn.jsdelivr.net/npm/playset@1/playset.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/playset@1/plugins/utils/playset-utils.js"></script>
     <script src="solver.js?v=9f7362c0"></script>
-    <script src="app.js?v=cf35afd3"></script>
+    <script src="app.js?v=ca1662a4"></script>
   </body>
 </html>

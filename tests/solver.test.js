@@ -1,4 +1,4 @@
-// Lights Out Solver checks. Run with: npm test, or node tests/solver.test.js
+// Lights Out checks. Run with: npm test, or node tests/solver.test.js
 // The solver is checked against a plain search written here from scratch: try
 // every set of presses, and keep the smallest that turns every light off.
 const { check, eq, section, done } = require("./check.js").suite();

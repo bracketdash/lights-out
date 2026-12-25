@@ -1,13 +1,13 @@
-# Lights Out Solver
+# Lights Out
 
 Lights Out is a board of lights. Pressing one flips it and the lights beside it (above, below, left and right); the goal is to turn every light off.
 
 1. Go here: https://bracketdash.github.io/lights-out/
 2. Pick the board size, from 3 × 3 to 9 × 9 (the classic game is 5 × 5).
-3. With *Set up* picked, tap lights to turn them on or off one at a time, to copy your puzzle.
-4. Turn on *Show the presses*. The lights to press get a ring and a dot, and the bar says how many. The order doesn't matter. If the board can't be cleared, the bar turns red.
-5. Switch to *Play* to press lights the way the game does. The marks update after every press, so you can play along: press a marked light and its mark goes away. Press an unmarked one and the marks change to fit.
-6. Or start from a random puzzle, made from random presses, so it can always be solved.
+3. With *Play* picked, press lights the way the game does. There's a puzzle ready when you first open it, and **random puzzle** makes another, as does picking a size. Each is made from random presses, so it can always be solved.
+4. Have a puzzle from somewhere else? Switch to *Set up* and tap lights to turn them on or off one at a time.
+5. Stuck? Turn on *Show the presses*. The lights to press get a ring and a dot, and the bar says how many. The order doesn't matter. If the board can't be cleared, the bar turns red.
+6. The marks update after every press, so you can play along: press a marked light and its mark goes away. Press an unmarked one and the marks change to fit.
 
 Undo goes back a step, All off turns every light off, and the board is saved in your browser.
 

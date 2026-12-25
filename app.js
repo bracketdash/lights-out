@@ -1,4 +1,4 @@
-/* Lights Out Solver: the page. The rules and the solver live in solver.js.
+/* Lights Out: the page. The rules and the solver live in solver.js.
    The answer is worked out again after every change (it takes well under a
    millisecond), so with "Show the presses" on you can play along: press a
    marked light and its mark goes away. */
@@ -37,7 +37,11 @@
 
   function load() {
     const saved = Playset.store.read(STORAGE_KEY);
-    if (!saved || typeof saved !== "object") return;
+    if (!saved || typeof saved !== "object") {
+      state = randomPuzzle(state.size); // a first visit starts with a puzzle to play
+      mode = "play";
+      return;
+    }
     state = normalize(saved.state);
     history = Playset.store.history(HISTORY_LIMIT, saved.history, normalize);
     if (saved.mode === "play") mode = "play";
@@ -147,7 +151,7 @@
     const b = e.target.closest("[data-size]");
     const n = b && +b.dataset.size;
     if (!n || n === state.size) return;
-    change({ size: n });
+    change(mode === "play" ? randomPuzzle(n) : { size: n });
   });
 
   $("undo").addEventListener("click", () => {
@@ -160,8 +164,8 @@
   $("clear").addEventListener("click", () => change({ size: state.size }));
 
   /** A random puzzle: some random presses from all off, so it can always be solved. */
-  $("random").addEventListener("click", () => {
-    const n = state.size, N = n * n;
+  function randomPuzzle(n) {
+    const N = n * n;
     let lights;
     do {
       const picks = Playset.random.shuffle([...Array(N).keys()]).slice(0, Math.max(3, Math.round(N * 0.3)));
@@ -169,8 +173,12 @@
       for (const i of picks) presses[i] = 1;
       lights = S.pressAll(n, new Array(N).fill(0), presses);
     } while (lights.filter(Boolean).length < Math.min(4, N - 1) || lights.join() === state.lights.join());
+    return { size: n, lights };
+  }
+
+  $("random").addEventListener("click", () => {
     mode = "play";
-    change({ size: n, lights });
+    change(randomPuzzle(state.size));
   });
 
   document.addEventListener("keydown", (e) => {
