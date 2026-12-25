@@ -1,6 +1,6 @@
 /* Lights Out: the page. The rules and the solver live in solver.js.
    The answer is worked out again after every change (it takes well under a
-   millisecond), so with "Show the presses" on you can play along: press a
+   millisecond), so with "Show hints" on you can play along: press a
    marked light and its mark goes away. */
 (() => {
   "use strict";
@@ -19,7 +19,7 @@
   const said = $("said");
   const sizesEl = $("sizes");
   const modesEl = $("modes");
-  const showIn = $("show");
+  const showIn = $("hints");
 
   /** A saved board, or a 5 × 5 with every light off: whatever comes in, a good state comes out. */
   function normalize(s) {
@@ -31,7 +31,7 @@
   let state = normalize(null);
   let history = Playset.store.history(HISTORY_LIMIT);
   let mode = "setup";
-  let show = false;
+  let show = true; // the lights to press
   let selected = 0;
   let lastSaid = "";
 
@@ -45,11 +45,11 @@
     state = normalize(saved.state);
     history = Playset.store.history(HISTORY_LIMIT, saved.history, normalize);
     if (saved.mode === "play") mode = "play";
-    show = saved.show === true;
+    show = saved.hints !== false;
   }
 
   function save() {
-    Playset.store.write(STORAGE_KEY, { state, mode, show, history: history.list }, { shrink: () => history.halve() });
+    Playset.store.write(STORAGE_KEY, { state, mode, hints: show, history: history.list }, { shrink: () => history.halve() });
   }
 
   function change(next) {
